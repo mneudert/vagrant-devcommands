@@ -38,7 +38,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.0'
+          ruby-version: '3.3'
           rubygems: latest
           bundler-cache: true
 
@@ -62,13 +62,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - ruby: '3.0'
-            vagrant: 2.3.5
-          - ruby: '3.1'
-            vagrant: 2.4.0
-          - ruby: '3.2'
-            vagrant: 2.4.9
           - ruby: '3.3'
+            vagrant: 2.4.9
+          - ruby: '3.4'
+            vagrant: main
+          - ruby: '4.0'
             vagrant: main
 
     env:
