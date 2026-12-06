@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-24.04
 
     env:
-      VER_VAGRANT: 2.3.5
+      VER_VAGRANT: 2.4.9
 
     steps:
       - uses: actions/checkout@v7
