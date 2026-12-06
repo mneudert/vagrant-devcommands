@@ -16,7 +16,7 @@ module VagrantPlugins
 
         private
 
-        # rubocop:disable Metrics/MethodLength
+        # rubocop:disable-next Metrics/MethodLength
         def validate_chains(registry)
           registry.chains.all? do |chain, chain_def|
             chain_def.commands.each do |element|
@@ -33,7 +33,6 @@ module VagrantPlugins
             end
           end
         end
-        # rubocop:enable Metrics/MethodLength
 
         def validate_command_aliases(registry)
           registry.command_aliases.all? do |command_alias, command_alias_def|

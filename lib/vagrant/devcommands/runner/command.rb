@@ -14,7 +14,7 @@ module VagrantPlugins
           @registry = registry
         end
 
-        # rubocop:disable Metrics/MethodLength
+        # rubocop:disable-next Metrics/MethodLength
         def run(command)
           argv    = run_argv
           machine = run_machine(command)
@@ -31,7 +31,6 @@ module VagrantPlugins
             return env[:ssh_run_exit_status] || 0
           end
         end
-        # rubocop:enable Metrics/MethodLength
 
         private
 

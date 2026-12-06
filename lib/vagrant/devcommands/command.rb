@@ -31,9 +31,9 @@ module VagrantPlugins
         run command
       end
 
-      def proxy_with_target_vms(names = nil, options = nil, &block)
+      def proxy_with_target_vms(names = nil, options = nil, &)
         # allows public access to protected method with_target_vms
-        with_target_vms(names, options, &block)
+        with_target_vms(names, options, &)
       end
 
       private

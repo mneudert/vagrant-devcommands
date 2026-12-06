@@ -39,10 +39,10 @@ module VagrantPlugins
         yield I18n.t("#{I18N_KEY}.plugin_usage")
       end
 
-      def self.pre_ln(msg, &out)
+      def self.pre_ln(msg, &)
         yield ''
 
-        public_send(msg, &out)
+        public_send(msg, &)
       end
     end
   end
