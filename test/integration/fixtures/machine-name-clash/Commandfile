@@ -1,0 +1,19 @@
+command 'uptime', 'uptime'
+
+command 'deploy',
+  machine:    'web',
+  parameters: { rest: { optional: true, passthru: true } },
+  script:     'deploy %<rest>s'
+
+command 'db',
+  parameters: { rest: { optional: true, passthru: true } },
+  script:     'db %<rest>s'
+
+command_alias 'deploy_alias', 'deploy'
+command_alias 'db_alias', 'db'
+
+chain 'release',
+  commands: [
+    { command: 'deploy', argv: ['--first'] },
+    { command: 'uptime', machine: 'db' }
+  ]

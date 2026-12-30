@@ -13,7 +13,7 @@ module VagrantPlugins
         def execute(argv)
           return if @registry.commands.empty?
 
-          command  = VagrantPlugins::DevCommands::Util.argv_command(argv, @env)
+          command  = VagrantPlugins::DevCommands::Util.argv_with_machine(argv, @env, @registry)[1]
           compdata =
             if command.nil?
               command_completion

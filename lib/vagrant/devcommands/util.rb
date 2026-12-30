@@ -4,14 +4,18 @@ module VagrantPlugins
   module DevCommands
     # Utility module
     class Util
-      def self.argv_command(argv, env)
-        return nil if argv.empty?
+      # Returns argv with the machine as the first element, nil if none was passed.
+      #
+      # If a machine and a command share the name it is only used as the machine
+      # if a command follows or if there is no other way to select the machine.
+      def self.argv_with_machine(argv, env, registry)
+        name, command = argv
 
-        if machine_name?(argv[0].to_s, env.machine_index) && argv.length > 1
-          argv[1].to_s
-        else
-          argv[0].to_s
-        end
+        return [nil, *argv] unless machine_name?(name, env.machine_index)
+        return argv if registry.available?(command)
+        return [nil, *argv] if registry.available?(name) && machine_preselected?(name, env, registry)
+
+        command ? argv : [name, name]
       end
 
       def self.collect_flags(flags)
@@ -32,6 +36,15 @@ module VagrantPlugins
         end
       end
 
+      def self.command_defs(name, registry)
+        return registry.chains[name].commands if registry.valid_chain?(name)
+        return [{ command: name }] unless registry.valid_command_alias?(name)
+
+        command_alias = registry.command_aliases[name]
+
+        [{ command: command_alias.command, machine: command_alias.machine }]
+      end
+
       def self.did_you_mean(command, registry)
         alternatives = registry.commands.keys +
                        registry.chains.keys +
@@ -48,6 +61,14 @@ module VagrantPlugins
 
       def self.machine_name?(name, machine_index)
         machine_index.any? { |machine| name == machine.name }
+      end
+
+      def self.machine_preselected?(name, env, registry)
+        return true if env.machine_names.length == 1
+
+        command_defs(name, registry).all? do |command_def|
+          command_def[:machine] || registry.commands[command_def[:command]]&.machine
+        end
       end
 
       def self.max_pad(items_list)

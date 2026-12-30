@@ -21,7 +21,8 @@ module VagrantPlugins
       def execute
         return 127 unless read_commandfile?
 
-        command = Util.argv_command(@argv, @env)
+        @argv   = Util.argv_with_machine(@argv, @env, @registry)
+        command = @argv[1]
 
         return 127 unless non_empty?(command)
         return 127 unless available?(command)
