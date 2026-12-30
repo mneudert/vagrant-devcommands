@@ -52,6 +52,12 @@ command 'primary',
   machine: 'primary',
   script:  'hostname'
 
+command 'secondary',
+  desc:       'used to validate arguments if commands and host have the same name',
+  machine:    'primary',
+  parameters: { rest: { optional: true, passthru: true }},
+  script:     'echo "[$(hostname) %<rest>s]"'
+
 command 'multi_alternative_1',
   desc:   'used to check multi-result-output for "did you mean"',
   script: 'true'

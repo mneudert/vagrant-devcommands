@@ -23,6 +23,17 @@ vagrant run your_machine your_command
 
 This runs commands or alternatively a command chain with the passed name.
 
+A command can have the same name as a machine. In a single-vm environment or with the `:machine` option the name is only used as the machine if it is followed by the name of a command:
+
+```shell
+# runs the command "status" on the machine "deploy"
+# or the command "deploy" with the argument "status" if there is no such command
+vagrant run deploy status
+
+# always runs the command "deploy" on the machine "deploy"
+vagrant run deploy deploy status
+```
+
 ### Command Definition
 
 Add to a `Commandfile` besides your `Vagrantfile`:

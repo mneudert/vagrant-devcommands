@@ -5,8 +5,6 @@ module VagrantPlugins
     module Runner
       # Command runner
       class Command
-        UTIL = VagrantPlugins::DevCommands::Util
-
         def initialize(plugin, argv, env, registry)
           @plugin   = plugin
           @argv     = argv
@@ -35,20 +33,12 @@ module VagrantPlugins
         private
 
         def run_argv
-          argv = @argv.dup
-
-          argv.shift if UTIL.machine_name?(argv[0].to_s, @env.machine_index)
-          argv.shift
-          argv
+          @argv.drop(2)
         end
 
         def run_machine(cmd)
-          machine = nil
-          machine = cmd.machine.to_s if cmd.machine
-          machine = @argv[0] if UTIL.machine_name?(@argv[0].to_s,
-                                                   @env.machine_index)
-
-          machine
+          machine = @argv[0] || cmd.machine
+          machine&.to_s
         end
 
         def run_script(command, argv)

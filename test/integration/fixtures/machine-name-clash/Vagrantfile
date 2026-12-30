@@ -1,0 +1,6 @@
+Vagrant.configure('2') do |config|
+  config.vm.define 'db'
+  config.vm.define 'deploy'
+  config.vm.define 'release'
+  config.vm.define 'web'
+end

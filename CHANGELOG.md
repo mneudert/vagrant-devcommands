@@ -2,8 +2,16 @@
 
 ## v0.15.0-dev
 
+- Enhancements
+  - Commands with the same name as a machine can be run with arguments without passing the machine if there is only one or if it is configured using the `:machine` option ([#4](https://github.com/mneudert/vagrant-devcommands/issues/4))
+
+- Bug fixes
+  - Command aliases no longer lose the first argument if the command has the same name as a machine
+  - Machines configured for a command alias or an element of a chain are no longer ignored if they have not been created
+
 - Backwards incompatible changes
   - Minimum supported Vagrant version is now `2.4.9`
+  - Running a command, chain or command alias with the same name as a machine without arguments now uses the configured machine. The same applies to a command alias for such a command, with or without arguments, unless the alias itself defines a machine
 
 ## v0.14.0 (2022-08-23)
 

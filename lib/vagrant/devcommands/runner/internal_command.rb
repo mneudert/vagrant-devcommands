@@ -8,7 +8,6 @@ module VagrantPlugins
         NAMESPACE_CMD   = VagrantPlugins::DevCommands::InternalCommand
         NAMESPACE_MODEL = VagrantPlugins::DevCommands::Model
         NAMESPACE_SPEC  = VagrantPlugins::DevCommands::InternalSpec
-        UTIL            = VagrantPlugins::DevCommands::Util
 
         COMMANDS = {
           'completion-data' => NAMESPACE_MODEL::Command.new(
@@ -34,7 +33,7 @@ module VagrantPlugins
         def run(command, args = nil)
           return nil unless @internal.key?(command)
 
-          @internal[command].execute(args || run_argv)
+          @internal[command].execute(args || @argv.drop(2))
         end
 
         private
@@ -48,14 +47,6 @@ module VagrantPlugins
             'help' => NAMESPACE_CMD::Help.new(@env, @registry),
             'version' => NAMESPACE_CMD::Version.new(@env)
           }
-        end
-
-        def run_argv
-          argv = @argv.dup
-
-          argv.shift if UTIL.machine_name?(argv[0].to_s, @env.machine_index)
-          argv.shift
-          argv
         end
       end
     end
